@@ -15,8 +15,8 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            cd /var/www/clinic_management   # mee EC2 project folder path
+            cd /var/www/clinic_management
             git pull origin main
             npm install
             npm run build
-            pm2 restart all                 # backend lekapothe e line remove cheyandi
+            pm2 restart all || true
